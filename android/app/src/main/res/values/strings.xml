@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FCSC ACCMS</string>
+    <string name="title_activity_main">FCSC ACCMS</string>
+    <string name="package_name">gov.fcsc.accms</string>
+    <string name="custom_url_scheme">gov.fcsc.accms</string>
+</resources>
