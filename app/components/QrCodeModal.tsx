@@ -24,7 +24,11 @@ export default function QrCodeModal({ open, onClose }: { open: boolean; onClose:
   const scanRegionId = "qr-scan-region"
 
   const origin = typeof window !== "undefined" ? window.location.origin : ""
-  const effectiveUrl = target === "__custom__" ? customUrl : `${origin}${target}`
+  const isLocalOrigin = origin.includes("localhost") || origin.includes("127.0.0.1")
+  const qrOrigin =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (isLocalOrigin ? "https://frontend-production-eb1ad00e.up.railway.app" : origin)
+  const effectiveUrl = target === "__custom__" ? customUrl : `${qrOrigin}${target}`
 
   useEffect(() => {
     if (!open) {
