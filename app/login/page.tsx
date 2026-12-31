@@ -523,7 +523,7 @@ function LoginPageInner() {
                   e.currentTarget.style.borderColor = "#C9D9EF";
                 }}
               >
-                Submit as Guest
+                ቅሬታና ጥቆማዎን ያቅርቡ
                 <span
                   style={{
                     fontSize: 24,
@@ -661,7 +661,7 @@ function LoginPageInner() {
                         e.currentTarget.style.color = "#1264D8";
                       }}
                     >
-                      <span>Submit Complaint as Guest</span>
+                      <span>ቅሬታና ጥቆማዎን ያቅርቡ</span>
                     </button>
 
                     <button
