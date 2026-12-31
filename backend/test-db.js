@@ -1,0 +1,1 @@
+const {PrismaClient}=require('@prisma/client');const p=new PrismaClient();p.$queryRawUnsafe('SELECT 1').then(()=>{console.log('DB OK');process.exit(0)}).catch(e=>{console.log('DB ERR',e.message.slice(0,400));process.exit(1)})
