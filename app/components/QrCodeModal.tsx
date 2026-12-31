@@ -6,6 +6,7 @@ import QRCode from "qrcode"
 import { QrCode, Printer, Download, Camera, X, ExternalLink, RefreshCw } from "lucide-react"
 
 const QR_TARGETS = [
+  { label: "Login Page", path: "/login" },
   { label: "File a Complaint", path: "/guest-complaint" },
   { label: "Anti-Corruption Report", path: "/guest-anticorruption" },
   { label: "Guest Feedback", path: "/guest-feedback" },
