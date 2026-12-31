@@ -10,6 +10,7 @@ import Link from "next/link"
 import { Inbox, Menu, X, QrCode } from "lucide-react"
 import { API_ORIGIN } from "@/app/lib/api"
 import QrCodeModal from "@/app/components/QrCodeModal"
+import InstallAppButton from "@/app/components/InstallAppButton"
 
 // Paths that should not show header/sidebar
 const EXCLUDED_PATHS = ['/guest-complaint', '/guest-feedback', '/guest-anticorruption', '/track-complaint', '/track-feedback', '/login', '/register', '/forgot-password']
@@ -880,6 +881,8 @@ export default function AppHeader() {
           >
             <QrCode style={{ width: isSmallMobile ? 20 : 24, height: isSmallMobile ? 20 : 24, color: 'white' }} />
           </button>
+          {/* Install App Button (mobile only) */}
+          <InstallAppButton />
           {/* Messages Icon */}
           <Link href="/messages">
             <button

@@ -8,6 +8,7 @@ import { decodeJwt, getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { saveAuthSession, getDepartmentInfo } from "@/app/lib/session";
 import { API_ORIGIN } from "@/app/lib/api";
 import { useIsMobile, useIsSmallMobile } from "@/app/hooks/use-mobile";
+import InstallAppButton from "@/app/components/InstallAppButton";
 
 function LoginPageInner() {
   const router = useRouter();
@@ -730,6 +731,13 @@ function LoginPageInner() {
             )}
           </div>
       </div>
+
+      {/* Install App Button - floating top-right on mobile */}
+      {isMobile && (
+        <div style={{ position: "fixed", top: 16, right: 16, zIndex: 100 }}>
+          <InstallAppButton />
+        </div>
+      )}
     </div>
   );
 }

@@ -13,6 +13,16 @@ export const metadata: Metadata = {
   title: "ACCMS",
   icons: {
     icon: "/gallery/cc.png",
+    apple: "/icon-192.png",
+  },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "FCSC ACCMS",
+  },
+  other: {
+    "mobile-web-app-capable": "yes",
   },
 }
 
