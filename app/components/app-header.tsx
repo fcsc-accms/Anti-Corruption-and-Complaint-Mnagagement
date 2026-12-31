@@ -7,8 +7,9 @@ import ToastHost from "@/app/components/toast"
 import { useLocalization } from "@/app/hooks/use-localization"
 import { useIsMobile, useIsSmallMobile } from "@/app/hooks/use-mobile"
 import Link from "next/link"
-import { Inbox, Menu, X } from "lucide-react"
+import { Inbox, Menu, X, QrCode } from "lucide-react"
 import { API_ORIGIN } from "@/app/lib/api"
+import QrCodeModal from "@/app/components/QrCodeModal"
 
 // Paths that should not show header/sidebar
 const EXCLUDED_PATHS = ['/guest-complaint', '/guest-feedback', '/guest-anticorruption', '/track-complaint', '/track-feedback', '/login', '/register', '/forgot-password']
@@ -66,6 +67,7 @@ export default function AppHeader() {
   const [orgheadDecisionModal, setOrgHeadDecisionModal] = React.useState(false)
   const [orgheadDecisionData, setOrgHeadDecisionData] = React.useState<any>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const [qrOpen, setQrOpen] = React.useState(false)
 
   // Set mounted state on client
   React.useEffect(() => {
@@ -848,8 +850,36 @@ export default function AppHeader() {
           </div>
         </div>
 
-        {/* Right: Messages + Notifications + User Menu */}
+        {/* Right: QR + Messages + Notifications + User Menu */}
         <div style={{ display: 'flex', alignItems: 'center', gap: isSmallMobile ? 6 : 12, position: 'relative', flexWrap: 'nowrap', justifyContent: 'flex-end', flexShrink: 0 }}>
+          {/* QR Code Button */}
+          <button
+            title="QR Code"
+            onClick={() => setQrOpen(true)}
+            style={{
+              position: 'relative',
+              padding: isSmallMobile ? '6px' : '8px',
+              background: 'linear-gradient(to bottom right, #f59e0b, #d97706)',
+              borderRadius: '12px',
+              transition: 'all 0.3s',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              border: '2px solid rgba(255, 255, 255, 0.2)',
+              boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'linear-gradient(to bottom right, #d97706, #b45309)';
+              e.currentTarget.style.transform = 'scale(1.1)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'linear-gradient(to bottom right, #f59e0b, #d97706)';
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            <QrCode style={{ width: isSmallMobile ? 20 : 24, height: isSmallMobile ? 20 : 24, color: 'white' }} />
+          </button>
           {/* Messages Icon */}
           <Link href="/messages">
             <button
@@ -1356,6 +1386,7 @@ export default function AppHeader() {
         </div>
       </div>
       <ToastHost />
+      <QrCodeModal open={qrOpen} onClose={() => setQrOpen(false)} />
     </header>
   )
 }
