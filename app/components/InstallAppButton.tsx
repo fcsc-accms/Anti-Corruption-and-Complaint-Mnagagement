@@ -66,19 +66,20 @@ export default function InstallAppButton() {
         title="Install App"
         onClick={handleClick}
         style={{
-          width: 40,
-          height: 40,
-          borderRadius: 8,
+          width: 44,
+          height: 44,
+          borderRadius: 12,
           border: "none",
-          background: "rgba(255,255,255,0.15)",
+          background: "#0E3561",
           color: "#fff",
           cursor: "pointer",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
         }}
       >
-        <Download size={20} />
+        <Download size={22} />
       </button>
 
       {showIOSHint && (
