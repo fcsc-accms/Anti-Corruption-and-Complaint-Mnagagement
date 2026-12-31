@@ -126,7 +126,7 @@ function GuestComplaintPageInner() {
             />
           </div>
           <div style={{ fontSize: 24, fontWeight: 700, color: "#1E293B", marginBottom: 8 }}>
-            Submit Complaint as Guest
+            ቅሬታና ጥቆማዎን ያቅርቡ
           </div>
           <div style={{ fontSize: 14, color: "#64748B" }}>
             Report violations anonymously
@@ -376,7 +376,7 @@ function GuestComplaintPageInner() {
                 cursor: complaintLoading ? "not-allowed" : "pointer",
               }}
             >
-              {complaintLoading ? "Submitting..." : "Submit Complaint"}
+              {complaintLoading ? "በመላክ ላይ..." : "ቅሬታና ጥቆማዎን ያቅርቡ"}
             </button>
 
             {/* Track Complaints Button */}
