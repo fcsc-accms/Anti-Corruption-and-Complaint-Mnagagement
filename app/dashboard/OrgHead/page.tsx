@@ -203,112 +203,212 @@ export default function OrgHeadDashboardPage() {
   const loading = loadingComplaints || loadingPetitions || loadingReports || loadingAdmin || loadingOverdue;
   const totalApprovedItems = approvedComplaintsCount + approvedPetitionsCount;
 
+  const cards = [
+    {
+      title: "Overdue Items",
+      subtitle: "Not seen in 5+ days",
+      count: overdueCount,
+      loading: loadingOverdue,
+      icon: AlertTriangle,
+      gradient: "linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)",
+      softBg: "#FEF2F2",
+      softColor: "#DC2626",
+      route: "/feedback/complaints/investigations?tab=overdue",
+    },
+    {
+      title: "Administrative Complaints",
+      subtitle: "Pending Review",
+      count: administrativeComplaintsCount,
+      loading: loadingAdmin,
+      icon: FileText,
+      gradient: "linear-gradient(135deg, #D97706 0%, #B45309 100%)",
+      softBg: "#FFFBEB",
+      softColor: "#D97706",
+      route: "/orghead/feedback/administrative-complaints",
+    },
+    {
+      title: "Petitions",
+      subtitle: "Pending Review",
+      count: approvedPetitionsCount,
+      loading: loadingPetitions,
+      icon: CheckCircle,
+      gradient: "linear-gradient(135deg, #57534E 0%, #44403C 100%)",
+      softBg: "#F5F5F4",
+      softColor: "#57534E",
+      route: "/orghead/feedback/petition",
+    },
+    {
+      title: "Complaints",
+      subtitle: "Approved / Closed",
+      count: approvedComplaintsCount,
+      loading: loadingComplaints,
+      icon: MessageSquare,
+      gradient: "linear-gradient(135deg, #CA8A04 0%, #A16207 100%)",
+      softBg: "#FEFCE8",
+      softColor: "#CA8A04",
+      route: "/orghead/feedback/complaints/approved",
+    },
+    {
+      title: "Ethics & Anti-Corruption",
+      subtitle: "Closed Reports",
+      count: closedReportsCount,
+      loading: loadingReports,
+      icon: Shield,
+      gradient: "linear-gradient(135deg, #EA580C 0%, #C2410C 100%)",
+      softBg: "#FFF7ED",
+      softColor: "#EA580C",
+      route: "/orghead/ethics/anticorruption",
+    },
+  ];
+
   return (
     <AuthGuard>
       <DashboardLayout>
-        <div className="p-6">
-          <h1 className="text-2xl font-bold mb-6">OrgHead Dashboard</h1>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {/* Overdue Items - First */}
-            <div
-              onClick={() => router.push("/feedback/complaints/investigations?tab=overdue")}
-              onMouseEnter={() => prefetchRoute("/feedback/complaints/investigations?tab=overdue")}
-              className="bg-gradient-to-br from-red-600 to-red-700 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="bg-white/20 p-3 rounded-full mb-2">
-                  <AlertTriangle className="h-6 w-6 text-white" />
-                </div>
-                <h2 className="text-sm font-semibold text-white mb-1">
-                  Overdue
-                </h2>
-                <p className="text-2xl font-bold text-white">
-                  {loading ? "..." : overdueCount}
-                </p>
-                <p className="text-red-200 text-xs mt-1">Not seen in 5+ days</p>
-              </div>
-            </div>
+        <div style={{ padding: "24px", maxWidth: 1400, margin: "0 auto" }}>
+          {/* Header */}
+          <div style={{ marginBottom: 24 }}>
+            <h1 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: 0 }}>
+              Organization Head Dashboard
+            </h1>
+            <p style={{ fontSize: 14, color: "#64748B", marginTop: 6 }}>
+              Overview of complaints, petitions, and ethics reports requiring your attention
+            </p>
+          </div>
 
-            {/* Administrative Complaints - Second */}
+          {/* Summary bar */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 16,
+              marginBottom: 24,
+            }}
+          >
             <div
-              onClick={() => router.push("/orghead/feedback/administrative-complaints")}
-              onMouseEnter={() => prefetchRoute("/orghead/feedback/administrative-complaints")}
-              className="bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
+              style={{
+                flex: "1 1 200px",
+                background: "linear-gradient(135deg, #0E3561 0%, #1E4E8C 100%)",
+                borderRadius: 14,
+                padding: "18px 22px",
+                color: "#fff",
+                boxShadow: "0 4px 14px rgba(14,53,97,0.25)",
+              }}
             >
-              <div className="flex flex-col items-center text-center">
-                <div className="bg-white/20 p-3 rounded-full mb-2">
-                  <FileText className="h-6 w-6 text-white" />
-                </div>
-                <h2 className="text-sm font-semibold text-white mb-1">
-                  Administrative Complaints
-                </h2>
-                <p className="text-2xl font-bold text-white">
-                  {loading ? "..." : administrativeComplaintsCount}
-                </p>
-                <p className="text-amber-200 text-xs mt-1">Pending Review</p>
+              <div style={{ fontSize: 12, fontWeight: 600, opacity: 0.85, textTransform: "uppercase", letterSpacing: 0.5 }}>
+                Total Approved Items
               </div>
+              <div style={{ fontSize: 30, fontWeight: 800, marginTop: 6 }}>
+                {loading ? "..." : totalApprovedItems}
+              </div>
+              <div style={{ fontSize: 12, opacity: 0.8, marginTop: 4 }}>Complaints + Petitions</div>
             </div>
+            <div
+              style={{
+                flex: "1 1 200px",
+                background: "#fff",
+                border: "1px solid #E2E8F0",
+                borderRadius: 14,
+                padding: "18px 22px",
+                boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
+              }}
+            >
+              <div style={{ fontSize: 12, fontWeight: 600, color: "#64748B", textTransform: "uppercase", letterSpacing: 0.5 }}>
+                Pending Review
+              </div>
+              <div style={{ fontSize: 30, fontWeight: 800, color: "#0F172A", marginTop: 6 }}>
+                {loading ? "..." : administrativeComplaintsCount + approvedPetitionsCount}
+              </div>
+              <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 4 }}>Admin complaints + petitions</div>
+            </div>
+            <div
+              style={{
+                flex: "1 1 200px",
+                background: overdueCount > 0 ? "#FEF2F2" : "#fff",
+                border: `1px solid ${overdueCount > 0 ? "#FECACA" : "#E2E8F0"}`,
+                borderRadius: 14,
+                padding: "18px 22px",
+                boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
+              }}
+            >
+              <div style={{ fontSize: 12, fontWeight: 600, color: overdueCount > 0 ? "#DC2626" : "#64748B", textTransform: "uppercase", letterSpacing: 0.5 }}>
+                Overdue Alert
+              </div>
+              <div style={{ fontSize: 30, fontWeight: 800, color: overdueCount > 0 ? "#DC2626" : "#0F172A", marginTop: 6 }}>
+                {loading ? "..." : overdueCount}
+              </div>
+              <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 4 }}>Items not seen in 5+ days</div>
+            </div>
+          </div>
 
-            {/* Petitions - Second */}
-            <div
-              onClick={() => router.push("/orghead/feedback/petition")}
-              onMouseEnter={() => prefetchRoute("/orghead/feedback/petition")}
-              className="bg-gradient-to-br from-stone-600 to-stone-700 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="bg-white/20 p-3 rounded-full mb-2">
-                  <CheckCircle className="h-6 w-6 text-white" />
+          {/* Cards grid */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+              gap: 16,
+            }}
+          >
+            {cards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.title}
+                  onClick={() => router.push(card.route)}
+                  onMouseEnter={() => prefetchRoute(card.route)}
+                  style={{
+                    background: "#fff",
+                    border: "1px solid #E2E8F0",
+                    borderRadius: 14,
+                    padding: "20px",
+                    cursor: "pointer",
+                    transition: "all 0.2s ease",
+                    boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = "translateY(-3px)";
+                    e.currentTarget.style.boxShadow = "0 10px 24px rgba(15,23,42,0.12)";
+                    e.currentTarget.style.borderColor = card.softColor;
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = "translateY(0)";
+                    e.currentTarget.style.boxShadow = "0 2px 8px rgba(15,23,42,0.06)";
+                    e.currentTarget.style.borderColor = "#E2E8F0";
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 14 }}>
+                    <div
+                      style={{
+                        width: 44,
+                        height: 44,
+                        borderRadius: 12,
+                        background: card.softBg,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon size={22} color={card.softColor} />
+                    </div>
+                    <div
+                      style={{
+                        width: 34,
+                        height: 4,
+                        borderRadius: 2,
+                        background: card.gradient,
+                        marginTop: 8,
+                      }}
+                    />
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: "#64748B", marginBottom: 4 }}>
+                    {card.title}
+                  </div>
+                  <div style={{ fontSize: 30, fontWeight: 800, color: "#0F172A", lineHeight: 1.1 }}>
+                    {card.loading ? "..." : card.count}
+                  </div>
+                  <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 6 }}>{card.subtitle}</div>
                 </div>
-                <h2 className="text-sm font-semibold text-white mb-1">
-                  Petitions
-                </h2>
-                <p className="text-2xl font-bold text-white">
-                  {loading ? "..." : approvedPetitionsCount}
-                </p>
-                <p className="text-stone-200 text-xs mt-1">Pending Review</p>
-              </div>
-            </div>
-
-            {/* Feedback Complaints - Third */}
-            <div
-              onClick={() => router.push("/orghead/feedback/complaints/approved")}
-              onMouseEnter={() => prefetchRoute("/orghead/feedback/complaints/approved")}
-              className="bg-gradient-to-br from-yellow-700 to-yellow-800 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="bg-white/20 p-3 rounded-full mb-2">
-                  <MessageSquare className="h-6 w-6 text-white" />
-                </div>
-                <h2 className="text-sm font-semibold text-white mb-1">
-                  Complaints
-                </h2>
-                <p className="text-2xl font-bold text-white">
-                  {loading ? "..." : approvedComplaintsCount}
-                </p>
-                <p className="text-yellow-200 text-xs mt-1">Approved/Closed</p>
-              </div>
-            </div>
-
-            {/* Ethics and Anti Corruption - Fourth */}
-            <div
-              onClick={() => router.push("/orghead/ethics/anticorruption")}
-              onMouseEnter={() => prefetchRoute("/orghead/ethics/anticorruption")}
-              className="bg-gradient-to-br from-orange-800 to-orange-900 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="bg-white/20 p-3 rounded-full mb-2">
-                  <Shield className="h-6 w-6 text-white" />
-                </div>
-                <h2 className="text-sm font-semibold text-white mb-1">
-                  Ethics & Anti Corruption
-                </h2>
-                <p className="text-2xl font-bold text-white">
-                  {loading ? "..." : closedReportsCount}
-                </p>
-                <p className="text-orange-200 text-xs mt-1">Closed Reports</p>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </DashboardLayout>
