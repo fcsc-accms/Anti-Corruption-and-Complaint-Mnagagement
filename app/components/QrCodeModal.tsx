@@ -363,7 +363,7 @@ export default function QrCodeModal({ open, onClose }: { open: boolean; onClose:
                       rel="noreferrer"
                       style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 600, color: "#0E3561" }}
                     >
-                      <ExternalLink size={14} /> Open link
+                      <ExternalLink size={14} /> ቅሬታና ጥቆማዎን ያቅርቡ
                     </a>
                   )}
                 </div>
