@@ -266,9 +266,8 @@ function LoginPageInner() {
             padding: isSmallMobile ? 24 : 36,
           }}
         >
-          <div style={{ textAlign: "center", marginBottom: 28 }}>
-            <div style={{ fontSize: 22, fontWeight: 800, color: "#0F172A" }}>Welcome Back</div>
-            <div style={{ fontSize: 13, color: "#64748B", marginTop: 6 }}>Sign in to your account to continue</div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 28 }}>
+            <img src="/gallery/cc.png" alt="FCSC" style={{ width: 80, height: 80, objectFit: "contain" }} />
           </div>
 
             {showVerifyMessage && (
