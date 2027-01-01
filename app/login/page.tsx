@@ -229,7 +229,7 @@ function LoginPageInner() {
         minHeight: "100vh",
         width: "100%",
         display: "flex",
-        background: "#F1F5F9",
+        background: "#0B2F65",
         overflowX: "hidden",
       }}
     >
