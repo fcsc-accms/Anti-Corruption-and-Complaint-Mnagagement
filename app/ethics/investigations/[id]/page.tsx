@@ -3519,19 +3519,17 @@ export default function InvestigationDetailPage() {
       <DashboardLayout>
         <div className="space-y-6">
           {/* Header */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => router.push('/ethics/investigations')}
-                className="gap-2"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back
-              </Button>
-            </div>
-            <div className="flex gap-2">
+          <div className="flex items-center justify-between flex-wrap gap-3">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => router.push('/ethics/investigations')}
+              className="gap-2 -ml-2"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Investigations
+            </Button>
+            <div className="flex gap-2 flex-wrap">
               <Button
                 variant="outline"
                 onClick={() => window.print()}
@@ -3584,6 +3582,57 @@ export default function InvestigationDetailPage() {
                   Send to OrgHead
                 </Button>
               )}
+            </div>
+          </div>
+
+          {/* Case Header Card */}
+          <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+            <div className="flex items-start justify-between flex-wrap gap-4">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 mb-3 flex-wrap">
+                  <Badge className={statusColors[investigation.status] || "bg-gray-100 text-gray-800"}>
+                    {investigation.status === 'Under Investigation' ? 'በምርመራ ላይ ነዉ' : investigation.status}
+                  </Badge>
+                  <Badge className={priorityColors[investigation.priority] || "bg-gray-100 text-gray-800"}>
+                    {investigation.priority} Priority
+                  </Badge>
+                </div>
+                <h1 className="text-2xl font-bold text-gray-900 break-words">
+                  {investigation.report?.subject || investigation.complaint?.subject || investigation.caseNumber}
+                </h1>
+                <p className="text-sm text-gray-500 mt-2">
+                  Case <span className="font-semibold text-gray-700">{investigation.caseNumber}</span>
+                  {investigation.complaintReference && (
+                    <> · Ref <span className="font-semibold text-gray-700">{investigation.complaintReference}</span></>
+                  )}
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-100">
+              <div>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Category</p>
+                <p className="text-sm font-semibold text-gray-900 mt-1">{investigation.category || 'N/A'}</p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Investigator</p>
+                <p className="text-sm font-semibold text-gray-900 mt-1">
+                  {typeof investigation.assignedInvestigator === 'object' && investigation.assignedInvestigator
+                    ? `${investigation.assignedInvestigator.firstName} ${investigation.assignedInvestigator.lastName}`
+                    : investigation.assignedInvestigator || 'N/A'}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Start Date</p>
+                <p className="text-sm font-semibold text-gray-900 mt-1">
+                  {investigation.startDate ? new Date(investigation.startDate).toLocaleDateString() : 'N/A'}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Target Completion</p>
+                <p className="text-sm font-semibold text-gray-900 mt-1">
+                  {investigation.targetCompletionDate ? new Date(investigation.targetCompletionDate).toLocaleDateString() : 'N/A'}
+                </p>
+              </div>
             </div>
           </div>
 
