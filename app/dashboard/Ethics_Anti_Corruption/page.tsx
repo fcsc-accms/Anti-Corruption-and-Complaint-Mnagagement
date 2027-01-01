@@ -490,81 +490,211 @@ export default function EthicsAntiCorruptionDashboardPage() {
     win.focus();
   };
 
+  const cards = [
+    {
+      title: "ጠቅላላ ጥቆማዎች",
+      subtitle: "Active Reports",
+      count: totalReports,
+      loading: loadingCounts,
+      icon: FileText,
+      softBg: "#EFF6FF",
+      softColor: "#2563EB",
+      route: "/ethics/complaints",
+    },
+    {
+      title: "በጥቂት ጊዜ የሚገመገም",
+      subtitle: "Pending Review",
+      count: pendingInvestigations,
+      loading: loadingCounts,
+      icon: Clock,
+      softBg: "#FFFBEB",
+      softColor: "#D97706",
+      route: "/ethics/investigations",
+    },
+    {
+      title: "በምርመራ ላይ ያሉ",
+      subtitle: "Under Investigation",
+      count: underInvestigation,
+      loading: loadingCounts,
+      icon: AlertTriangle,
+      softBg: "#FFF7ED",
+      softColor: "#EA580C",
+      route: "/ethics/investigations",
+    },
+    {
+      title: "የታዩ ጥቆማዎች",
+      subtitle: "Resolved Cases",
+      count: resolvedCases,
+      loading: loadingCounts,
+      icon: CheckCircle,
+      softBg: "#F0FDF4",
+      softColor: "#16A34A",
+      route: "/ethics/investigations?filter=closed",
+    },
+    {
+      title: "ሳይታይ ግዜዉ ያለፈ",
+      subtitle: "Overdue Items",
+      count: overdueCount,
+      loading: loadingCounts,
+      icon: AlertTriangle,
+      softBg: overdueCount > 0 ? "#FEF2F2" : "#F8FAFC",
+      softColor: overdueCount > 0 ? "#DC2626" : "#94A3B8",
+      route: "/ethics/anticorruption?filter=overdue",
+    },
+  ];
+
   return (
     <AuthGuard>
       <DashboardLayout>
-        <div className="space-y-6">
-          <div>
-            <h1 className="text-2xl font-bold">
+        <div style={{ padding: "24px", maxWidth: 1400, margin: "0 auto" }}>
+          {/* Header */}
+          <div style={{ marginBottom: 24 }}>
+            <h1 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: 0 }}>
               Ethics &amp; Anti-Corruption
             </h1>
+            <p style={{ fontSize: 14, color: "#64748B", marginTop: 6 }}>
+              Monitor reports, investigations, and resolved cases
+            </p>
           </div>
 
-          {/* Count Cards - 2x2 Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <a href="/ethics/complaints" className="group block">
-              <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow cursor-pointer border border-gray-200 hover:border-blue-300">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">ጠቅላላ ጥቆማዎች</p>
-                    <p className="text-3xl font-bold text-gray-900 mt-2">
-                      {loadingCounts ? "..." : totalReports}
-                    </p>
-                  </div>
-                  <div className="bg-blue-100 p-3 rounded-full">
-                    <FileText className="h-6 w-6 text-blue-600" />
-                  </div>
-                </div>
+          {/* Summary bar */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 16,
+              marginBottom: 24,
+            }}
+          >
+            <div
+              style={{
+                flex: "1 1 200px",
+                background: "linear-gradient(135deg, #0E3561 0%, #1E4E8C 100%)",
+                borderRadius: 14,
+                padding: "18px 22px",
+                color: "#fff",
+                boxShadow: "0 4px 14px rgba(14,53,97,0.25)",
+              }}
+            >
+              <div style={{ fontSize: 12, fontWeight: 600, opacity: 0.85, textTransform: "uppercase", letterSpacing: 0.5 }}>
+                Active Reports
               </div>
-            </a>
+              <div style={{ fontSize: 30, fontWeight: 800, marginTop: 6 }}>
+                {loadingCounts ? "..." : totalReports}
+              </div>
+              <div style={{ fontSize: 12, opacity: 0.8, marginTop: 4 }}>Excluding closed &amp; approved</div>
+            </div>
+            <div
+              style={{
+                flex: "1 1 200px",
+                background: "#fff",
+                border: "1px solid #E2E8F0",
+                borderRadius: 14,
+                padding: "18px 22px",
+                boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
+              }}
+            >
+              <div style={{ fontSize: 12, fontWeight: 600, color: "#64748B", textTransform: "uppercase", letterSpacing: 0.5 }}>
+                Under Investigation
+              </div>
+              <div style={{ fontSize: 30, fontWeight: 800, color: "#0F172A", marginTop: 6 }}>
+                {loadingCounts ? "..." : underInvestigation}
+              </div>
+              <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 4 }}>Cases being investigated</div>
+            </div>
+            <div
+              style={{
+                flex: "1 1 200px",
+                background: overdueCount > 0 ? "#FEF2F2" : "#fff",
+                border: `1px solid ${overdueCount > 0 ? "#FECACA" : "#E2E8F0"}`,
+                borderRadius: 14,
+                padding: "18px 22px",
+                boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
+              }}
+            >
+              <div style={{ fontSize: 12, fontWeight: 600, color: overdueCount > 0 ? "#DC2626" : "#64748B", textTransform: "uppercase", letterSpacing: 0.5 }}>
+                Overdue Alert
+              </div>
+              <div style={{ fontSize: 30, fontWeight: 800, color: overdueCount > 0 ? "#DC2626" : "#0F172A", marginTop: 6 }}>
+                {loadingCounts ? "..." : overdueCount}
+              </div>
+              <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 4 }}>Pending 7+ days</div>
+            </div>
+          </div>
 
-            <a href="/ethics/investigations" className="group block">
-              <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow cursor-pointer border border-gray-200 hover:border-blue-300">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">በምርመራ ላይ ያሉ ጥቆማዎች</p>
-                    <p className="text-3xl font-bold text-gray-900 mt-2">
-                      {loadingCounts ? "..." : underInvestigation}
-                    </p>
+          {/* Cards grid */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+              gap: 16,
+            }}
+          >
+            {cards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <a
+                  key={card.title}
+                  href={card.route}
+                  style={{ textDecoration: "none" }}
+                >
+                  <div
+                    style={{
+                      background: "#fff",
+                      border: "1px solid #E2E8F0",
+                      borderRadius: 14,
+                      padding: "20px",
+                      cursor: "pointer",
+                      transition: "all 0.2s ease",
+                      boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
+                      height: "100%",
+                    }}
+                    onMouseOver={(e) => {
+                      e.currentTarget.style.transform = "translateY(-3px)";
+                      e.currentTarget.style.boxShadow = "0 10px 24px rgba(15,23,42,0.12)";
+                      e.currentTarget.style.borderColor = card.softColor;
+                    }}
+                    onMouseOut={(e) => {
+                      e.currentTarget.style.transform = "translateY(0)";
+                      e.currentTarget.style.boxShadow = "0 2px 8px rgba(15,23,42,0.06)";
+                      e.currentTarget.style.borderColor = "#E2E8F0";
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 14 }}>
+                      <div
+                        style={{
+                          width: 44,
+                          height: 44,
+                          borderRadius: 12,
+                          background: card.softBg,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Icon size={22} color={card.softColor} />
+                      </div>
+                      <div
+                        style={{
+                          width: 34,
+                          height: 4,
+                          borderRadius: 2,
+                          background: `linear-gradient(135deg, ${card.softColor}, ${card.softColor}CC)`,
+                          marginTop: 8,
+                        }}
+                      />
+                    </div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "#64748B", marginBottom: 4 }}>
+                      {card.title}
+                    </div>
+                    <div style={{ fontSize: 30, fontWeight: 800, color: "#0F172A", lineHeight: 1.1 }}>
+                      {card.loading ? "..." : card.count}
+                    </div>
+                    <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 6 }}>{card.subtitle}</div>
                   </div>
-                  <div className="bg-orange-100 p-3 rounded-full">
-                    <AlertTriangle className="h-6 w-6 text-orange-600" />
-                  </div>
-                </div>
-              </div>
-            </a>
-
-            <a href="/ethics/investigations?filter=closed" className="group block">
-              <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow cursor-pointer border border-gray-200 hover:border-blue-300">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">የታዩ ጥቆማዎች</p>
-                    <p className="text-3xl font-bold text-gray-900 mt-2">
-                      {loadingCounts ? "..." : resolvedCases}
-                    </p>
-                  </div>
-                  <div className="bg-green-100 p-3 rounded-full">
-                    <CheckCircle className="h-6 w-6 text-green-600" />
-                  </div>
-                </div>
-              </div>
-            </a>
-
-            <a href="/ethics/anticorruption?filter=overdue" className="group block">
-              <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg transition-shadow cursor-pointer border border-gray-200 hover:border-blue-300">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">ሳይታይ ግዜዉ ያለፈ</p>
-                    <p className="text-3xl font-bold text-gray-900 mt-2">
-                      {loadingCounts ? "..." : overdueCount}
-                    </p>
-                  </div>
-                  <div className="bg-red-100 p-3 rounded-full">
-                    <AlertTriangle className="h-6 w-6 text-red-600" />
-                  </div>
-                </div>
-              </div>
-            </a>
+                </a>
+              );
+            })}
           </div>
         </div>
       </DashboardLayout>
