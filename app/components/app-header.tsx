@@ -812,7 +812,7 @@ export default function AppHeader() {
             flexShrink: 0,
           }}>
             <img
-              src="/gallery/cc.png"
+              src="/acc.png"
               alt="ACCMS Logo"
               style={{
                 width: '100%',

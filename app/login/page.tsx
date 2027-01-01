@@ -248,7 +248,7 @@ function LoginPageInner() {
         {/* Mobile brand header */}
         {isMobile && (
           <div style={{ textAlign: "center", marginBottom: 24 }}>
-            <img src="/gallery/cc.png" alt="FCSC" style={{ width: 56, height: 56, objectFit: "contain", marginBottom: 10 }} />
+            <img src="/acc.png" alt="FCSC" style={{ width: 56, height: 56, objectFit: "contain", marginBottom: 10 }} />
             <div style={{ fontSize: 11, fontWeight: 600, color: "#64748B", textTransform: "uppercase", letterSpacing: 1 }}>FCSC ACCMS</div>
             <div style={{ fontSize: 15, fontWeight: 700, color: "#0B2F65", marginTop: 4 }}>Anti-Corruption &amp; Complaint Management</div>
           </div>
@@ -267,7 +267,7 @@ function LoginPageInner() {
           }}
         >
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 28 }}>
-            <img src="/gallery/cc.png" alt="FCSC" style={{ width: 80, height: 80, objectFit: "contain" }} />
+            <img src="/acc.png" alt="FCSC" style={{ width: 80, height: 80, objectFit: "contain" }} />
           </div>
 
             {showVerifyMessage && (
@@ -486,7 +486,7 @@ function LoginPageInner() {
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
-                    <img src="/gallery/cc.png" alt="FCSC" style={{ width: 72, height: 72, objectFit: "contain" }} />
+                    <img src="/acc.png" alt="FCSC" style={{ width: 72, height: 72, objectFit: "contain" }} />
                   </div>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
