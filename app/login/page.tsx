@@ -542,12 +542,9 @@ function LoginPageInner() {
                   }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <h2 style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 6 }}>
-                    Choose Submission Type
-                  </h2>
-                  <p style={{ fontSize: 13, color: "#64748B", marginBottom: 20 }}>
-                    Select the type of submission you want to make as a guest
-                  </p>
+                  <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
+                    <img src="/gallery/cc.png" alt="FCSC" style={{ width: 72, height: 72, objectFit: "contain" }} />
+                  </div>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                     <button
