@@ -577,7 +577,7 @@ function LoginPageInner() {
                       }}
                     >
                       <Send size={16} />
-                      <span>ቅሬታና ጥቆማዎን ያቅርቡ</span>
+                      <span>ቅሬታዎን ያቅርቡ</span>
                     </button>
 
                     <button
