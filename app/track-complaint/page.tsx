@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 import { API_ORIGIN } from "@/app/lib/api";
 
 export const dynamic = 'force-dynamic';
@@ -250,7 +250,7 @@ function TrackComplaintContent() {
     <div
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "linear-gradient(160deg, #0B2F65 0%, #0E3561 55%, #1E4E8C 100%)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -293,15 +293,16 @@ function TrackComplaintContent() {
               height: 80,
               borderRadius: 999,
               margin: "0 auto 16px",
-              background: "linear-gradient(135deg,#667eea,#764ba2)",
+              background: "rgba(255,255,255,0.15)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               color: "#fff",
-              boxShadow: "0 10px 30px rgba(102,126,234,0.35)",
+              boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
+              backdropFilter: "blur(4px)",
             }}
           >
-            <span style={{ fontSize: 36 }}>🔍</span>
+            <Search size={36} />
           </div>
           <div style={{ fontSize: "clamp(22px, 6vw, 28px)", fontWeight: 800, color: "#0f172a", marginBottom: 8 }}>
             ጥቆማዎን እና ቅሬታዎን ይከታተሉ
@@ -358,7 +359,7 @@ function TrackComplaintContent() {
                       transition: "all 0.2s",
                     }}
                     onFocus={(e) => {
-                      e.currentTarget.style.borderColor = "#667eea";
+                      e.currentTarget.style.borderColor = "#0E3561";
                       e.currentTarget.style.background = "#fff";
                     }}
                     onBlur={(e) => {
@@ -376,12 +377,12 @@ function TrackComplaintContent() {
                     padding: "14px",
                     borderRadius: 8,
                     border: "none",
-                    background: loading ? "#a3a3a3" : "linear-gradient(135deg,#667eea,#764ba2)",
+                    background: loading ? "#a3a3a3" : "linear-gradient(135deg,#0E3561,#1E4E8C)",
                     color: "#fff",
                     fontWeight: 800,
                     fontSize: 16,
                     cursor: loading ? "not-allowed" : "pointer",
-                    boxShadow: "0 10px 25px rgba(102,126,234,0.35)",
+                    boxShadow: "0 10px 25px rgba(14,53,97,0.35)",
                     transition: "all 0.2s",
                   }}
                 >
@@ -690,7 +691,7 @@ function TrackComplaintContent() {
                         padding: "10px 20px",
                         borderRadius: 8,
                         border: "none",
-                        background: sendingMessage || !newMessage.trim() ? "#a3a3a3" : "linear-gradient(135deg,#667eea,#764ba2)",
+                        background: sendingMessage || !newMessage.trim() ? "#a3a3a3" : "linear-gradient(135deg,#0E3561,#1E4E8C)",
                         color: "#fff",
                         fontWeight: 600,
                         fontSize: 14,
@@ -752,7 +753,7 @@ function TrackComplaintContent() {
                       transition: "all 0.2s",
                     }}
                     onFocus={(e) => {
-                      e.currentTarget.style.borderColor = "#667eea";
+                      e.currentTarget.style.borderColor = "#0E3561";
                       e.currentTarget.style.background = "#fff";
                     }}
                     onBlur={(e) => {
@@ -770,12 +771,12 @@ function TrackComplaintContent() {
                     padding: "14px",
                     borderRadius: 8,
                     border: "none",
-                    background: loading ? "#a3a3a3" : "linear-gradient(135deg,#667eea,#764ba2)",
+                    background: loading ? "#a3a3a3" : "linear-gradient(135deg,#0E3561,#1E4E8C)",
                     color: "#fff",
                     fontWeight: 800,
                     fontSize: 16,
                     cursor: loading ? "not-allowed" : "pointer",
-                    boxShadow: "0 10px 25px rgba(102,126,234,0.35)",
+                    boxShadow: "0 10px 25px rgba(14,53,97,0.35)",
                     transition: "all 0.2s",
                   }}
                 >
@@ -966,7 +967,7 @@ function TrackComplaintContent() {
                         padding: "10px 20px",
                         borderRadius: 8,
                         border: "none",
-                        background: sendingMessage || !newMessage.trim() ? "#a3a3a3" : "linear-gradient(135deg,#667eea,#764ba2)",
+                        background: sendingMessage || !newMessage.trim() ? "#a3a3a3" : "linear-gradient(135deg,#0E3561,#1E4E8C)",
                         color: "#fff",
                         fontWeight: 600,
                         fontSize: 14,
