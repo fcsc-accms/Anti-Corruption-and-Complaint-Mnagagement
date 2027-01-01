@@ -9,6 +9,7 @@ import { saveAuthSession, getDepartmentInfo } from "@/app/lib/session";
 import { API_ORIGIN } from "@/app/lib/api";
 import { useIsMobile, useIsSmallMobile } from "@/app/hooks/use-mobile";
 import InstallAppButton from "@/app/components/InstallAppButton";
+import { Mail, Lock, Eye, EyeOff, Send, Search, Shield } from "lucide-react";
 
 function LoginPageInner() {
   const router = useRouter();
@@ -225,148 +226,106 @@ function LoginPageInner() {
   return (
     <div
       style={{
-        position: "fixed",
-        inset: 0,
         minHeight: "100vh",
         width: "100%",
-        overflow: "hidden",
         display: "flex",
-        background: "#F6F9FD",
+        background: "#F1F5F9",
+        overflowX: "hidden",
       }}
     >
-      {/* Left Section - Hero - Full Container */}
+      {/* Left branded panel - desktop only */}
       {!isMobile && (
         <div
           style={{
-            width: "100%",
-            height: "100vh",
+            width: "44%",
+            minHeight: "100vh",
             position: "relative",
             overflow: "hidden",
-            background: "#0B2F65",
+            background: "linear-gradient(160deg, #0B2F65 0%, #0E3561 55%, #1E4E8C 100%)",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "56px",
           }}
         >
-          {/* Background Image */}
+          {/* Decorative circles */}
+          <div style={{ position: "absolute", top: -120, right: -120, width: 320, height: 320, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
+          <div style={{ position: "absolute", bottom: -160, left: -80, width: 380, height: 380, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} />
+          <div style={{ position: "absolute", top: "30%", right: "15%", width: 140, height: 140, borderRadius: "50%", background: "rgba(255,255,255,0.04)" }} />
+
+          {/* Logo */}
           <img
-            src="/gallery/log.png"
-            alt=""
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center",
-              zIndex: 0,
-            }}
+            src="/gallery/cc.png"
+            alt="FCSC"
+            style={{ width: 72, height: 72, objectFit: "contain", marginBottom: 32, background: "#fff", borderRadius: 16, padding: 8 }}
           />
-          {/* Overlay for text readability */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: "linear-gradient(to bottom, rgba(11, 57, 120, 0.4), rgba(11, 57, 120, 0.3))",
-              zIndex: 1,
-            }}
-          />
-          {/* Hero Content */}
-          <div
-            style={{
-              position: "relative",
-              zIndex: 10,
-              height: "100%",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              padding: "40px",
-            }}
-          >
 
-            {/* System Title */}
-            <div
-              style={{
-                fontSize: 18,
-                fontWeight: 500,
-                color: "rgba(255, 255, 255, 0.9)",
-                marginBottom: 24,
-                lineHeight: 1.5,
-              }}
-            >
-              Anti Corruption and Complaint Management System
-            </div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 12 }}>
+            Federal Civil Service Commission
+          </div>
+          <div style={{ fontSize: 30, fontWeight: 800, color: "#FFFFFF", lineHeight: 1.3, marginBottom: 16 }}>
+            Anti-Corruption &amp;<br />Complaint Management System
+          </div>
+          <div style={{ fontSize: 15, color: "rgba(255,255,255,0.85)", lineHeight: 1.7, marginBottom: 28, maxWidth: 420 }}>
+            A secure platform to submit complaints, reports, and feedback — anonymously or as a registered user.
+          </div>
 
-            {/* Sub Heading */}
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 600,
-                color: "#FFFFFF",
-                marginBottom: 24,
-                lineHeight: 1.4,
-              }}
-            >
-              for A Brighter Future
-            </div>
+          <div style={{ fontSize: 17, fontWeight: 600, color: "#FFFFFF", marginBottom: 8 }}>
+            እንሰማለን። ምላሽ እንሰጣለን። እንፈታለን። እናሻሽላለን።
+          </div>
+          <div style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>
+            We listen. We respond. We resolve. We improve.
+          </div>
 
-            {/* Amharic Text */}
-            <div
-              style={{
-                fontSize: 20,
-                fontWeight: 500,
-                color: "#FFFFFF",
-                lineHeight: 1.5,
-              }}
-            >
-              እንሰማለን። ምላሽ እንሰጣለን። እንፈታለን። እናሻሽላለን።
-            </div>
+          {/* Feature bullets */}
+          <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 12 }}>
+            {["Secure & confidential reporting", "Real-time complaint tracking", "Anonymous submissions supported"].map((f) => (
+              <div key={f} style={{ display: "flex", alignItems: "center", gap: 10, color: "rgba(255,255,255,0.9)", fontSize: 14 }}>
+                <span style={{ width: 20, height: 20, borderRadius: "50%", background: "rgba(255,255,255,0.15)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, flexShrink: 0 }}>✓</span>
+                {f}
+              </div>
+            ))}
           </div>
         </div>
       )}
 
-      {/* Right Section - Login - Overlay on top of hero */}
+      {/* Right panel - Login */}
       <div
         style={{
-          position: "absolute",
-          inset: 0,
+          flex: 1,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: isMobile ? "flex-start" : "center",
-          overflowY: "auto",
-          zIndex: 20,
-          padding: isMobile ? 0 : 32,
+          justifyContent: "center",
+          padding: isMobile ? "20px 16px 32px" : "48px 24px",
+          position: "relative",
         }}
       >
+        {/* Mobile brand header */}
+        {isMobile && (
+          <div style={{ textAlign: "center", marginBottom: 24 }}>
+            <img src="/gallery/cc.png" alt="FCSC" style={{ width: 56, height: 56, objectFit: "contain", marginBottom: 10 }} />
+            <div style={{ fontSize: 11, fontWeight: 600, color: "#64748B", textTransform: "uppercase", letterSpacing: 1 }}>FCSC ACCMS</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "#0B2F65", marginTop: 4 }}>Anti-Corruption &amp; Complaint Management</div>
+          </div>
+        )}
+
         {/* Login Card */}
         <div
           style={{
             width: "100%",
-            maxWidth: isMobile ? "100%" : "min(400px, 66.6667%)",
-            zoom: 1.5,
+            maxWidth: 420,
             background: "#FFFFFF",
-            borderRadius: 0,
-            boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
-            padding: isSmallMobile ? 24 : isMobile ? 32 : 40,
-            margin: isMobile ? '24px 0' : 0,
+            borderRadius: 16,
+            boxShadow: "0 10px 40px rgba(15,23,42,0.10)",
+            border: "1px solid #E2E8F0",
+            padding: isSmallMobile ? 24 : 36,
           }}
         >
-            {/* Welcome Text */}
-            <div
-              style={{
-                textAlign: "center",
-                marginBottom: 32,
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 24,
-                  fontWeight: 700,
-                  color: "#1E293B",
-                  marginBottom: 8,
-                }}
-              >
-                Welcome
-              </div>
-            </div>
+          <div style={{ textAlign: "center", marginBottom: 28 }}>
+            <div style={{ fontSize: 22, fontWeight: 800, color: "#0F172A" }}>Welcome Back</div>
+            <div style={{ fontSize: 13, color: "#64748B", marginTop: 6 }}>Sign in to your account to continue</div>
+          </div>
 
             {showVerifyMessage && (
               <div style={{
@@ -382,270 +341,227 @@ function LoginPageInner() {
               </div>
             )}
 
-            <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <div>
-                <label htmlFor="email" style={{ display: "block", fontSize: 13, color: "#475569", marginBottom: 8, fontWeight: 500 }}>
+                <label htmlFor="email" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#334155", marginBottom: 8 }}>
                   Email Address
                 </label>
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  autoComplete="email"
-                  style={{
-                    width: "100%",
-                    height: 48,
-                    padding: "0 16px",
-                    borderRadius: 8,
-                    border: "1px solid #DCE6F4",
-                    background: "#FFFFFF",
-                    fontSize: 14,
-                    outline: "none",
-                    transition: "border-color 0.2s",
-                  }}
-                  placeholder="Enter your email"
-                  onFocus={(e) => e.currentTarget.style.borderColor = "#1264D8"}
-                  onBlur={(e) => e.currentTarget.style.borderColor = "#DCE6F4"}
-                />
+                <div style={{ position: "relative" }}>
+                  <Mail size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#94A3B8", pointerEvents: "none" }} />
+                  <input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    autoComplete="email"
+                    style={{
+                      width: "100%",
+                      height: 48,
+                      padding: "0 16px 0 42px",
+                      borderRadius: 10,
+                      border: "1px solid #E2E8F0",
+                      background: "#F8FAFC",
+                      fontSize: 14,
+                      outline: "none",
+                      transition: "border-color 0.2s, background 0.2s",
+                      boxSizing: "border-box",
+                    }}
+                    placeholder="Enter your email"
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#0E3561"; e.currentTarget.style.background = "#FFFFFF"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "#E2E8F0"; e.currentTarget.style.background = "#F8FAFC"; }}
+                  />
+                </div>
               </div>
 
               <div>
-                <label htmlFor="password" style={{ display: "block", fontSize: 13, color: "#475569", marginBottom: 8, fontWeight: 500 }}>
+                <label htmlFor="password" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#334155", marginBottom: 8 }}>
                   Password
                 </label>
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  autoComplete="current-password"
+                <div style={{ position: "relative" }}>
+                  <Lock size={16} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#94A3B8", pointerEvents: "none" }} />
+                  <input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    autoComplete="current-password"
+                    style={{
+                      width: "100%",
+                      height: 48,
+                      padding: "0 44px 0 42px",
+                      borderRadius: 10,
+                      border: "1px solid #E2E8F0",
+                      background: "#F8FAFC",
+                      fontSize: 14,
+                      outline: "none",
+                      transition: "border-color 0.2s, background 0.2s",
+                      boxSizing: "border-box",
+                    }}
+                    placeholder="Enter your password"
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#0E3561"; e.currentTarget.style.background = "#FFFFFF"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "#E2E8F0"; e.currentTarget.style.background = "#F8FAFC"; }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#94A3B8", display: "flex", alignItems: "center", padding: 4 }}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                <Link href="/forgot-password" style={{ fontSize: 13, color: "#0E3561", textDecoration: "none", fontWeight: 500 }}>
+                  Forgot password?
+                </Link>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: "100%",
+                  height: 48,
+                  borderRadius: 10,
+                  border: "none",
+                  background: loading ? "#94A3B8" : "linear-gradient(135deg, #0E3561 0%, #1E4E8C 100%)",
+                  color: "#FFFFFF",
+                  fontWeight: 700,
+                  fontSize: 15,
+                  cursor: loading ? "not-allowed" : "pointer",
+                  transition: "all 0.2s",
+                  boxShadow: loading ? "none" : "0 4px 14px rgba(14,53,97,0.3)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                }}
+                onMouseOver={(e) => !loading && (e.currentTarget.style.filter = "brightness(1.1)")}
+                onMouseOut={(e) => !loading && (e.currentTarget.style.filter = "none")}
+              >
+                {loading ? "Signing in..." : "Sign In"}
+              </button>
+            </form>
+
+            <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px solid #E2E8F0" }}>
+              <div style={{ textAlign: "center", fontSize: 11, color: "#94A3B8", marginBottom: 12, textTransform: "uppercase", letterSpacing: 0.8 }}>
+                or continue as guest
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <button
+                  type="button"
+                  onClick={() => setShowGuestOptions(true)}
                   style={{
                     width: "100%",
-                    height: 48,
-                    padding: "0 16px",
-                    borderRadius: 8,
-                    border: "1px solid #DCE6F4",
+                    height: 46,
+                    borderRadius: 10,
+                    border: "1px solid #0E3561",
                     background: "#FFFFFF",
-                    fontSize: 14,
-                    outline: "none",
-                    transition: "border-color 0.2s",
-                  }}
-                  placeholder="Enter your password"
-                  onFocus={(e) => e.currentTarget.style.borderColor = "#1264D8"}
-                  onBlur={(e) => e.currentTarget.style.borderColor = "#DCE6F4"}
-                />
-              </div>
-
-              <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#475569", cursor: "pointer" }}>
-                  <input
-                    type="checkbox"
-                    checked={showPassword}
-                    onChange={(e) => setShowPassword(e.target.checked)}
-                    style={{ width: 16, height: 16, cursor: "pointer" }}
-                  />
-                  Show password
-                </label>
-              </div>
-
-              <div style={{ display: "flex", gap: 12 }}>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  style={{
-                    flex: 1,
-                    minWidth: 0,
-                    width: "auto",
-                    height: isSmallMobile ? "auto" : 48,
-                    minHeight: 48,
-                    padding: isSmallMobile ? "8px 6px" : "0 12px",
-                    borderRadius: 8,
-                    border: "none",
-                    background: loading ? "#94A3B8" : "#1264D8",
-                    color: "#FFFFFF",
+                    color: "#0E3561",
                     fontWeight: 600,
-                    fontSize: isSmallMobile ? 12 : 14,
-                    whiteSpace: "normal",
-                    overflowWrap: "break-word",
-                    textAlign: "center",
-                    lineHeight: 1.2,
-                    cursor: loading ? "not-allowed" : "pointer",
-                    transition: "background 0.2s",
+                    fontSize: 14,
+                    cursor: "pointer",
+                    transition: "all 0.2s",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    gap: 8,
                   }}
-                  onMouseOver={(e) => !loading && (e.currentTarget.style.background = "#0E4FA8")}
-                  onMouseOut={(e) => !loading && (e.currentTarget.style.background = "#1264D8")}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.background = "#0E3561";
+                    e.currentTarget.style.color = "#FFFFFF";
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.background = "#FFFFFF";
+                    e.currentTarget.style.color = "#0E3561";
+                  }}
                 >
-                  {loading ? "Signing in..." : "Sign In"}
+                  <Send size={16} />
+                  ቅሬታና ጥቆማዎን ያቅርቡ
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push("/track-complaint")}
+                  style={{
+                    width: "100%",
+                    height: 46,
+                    borderRadius: 10,
+                    border: "1px solid #CBD5E1",
+                    background: "#F8FAFC",
+                    color: "#334155",
+                    fontWeight: 600,
+                    fontSize: 14,
+                    cursor: "pointer",
+                    transition: "all 0.2s",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 8,
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.background = "#E2E8F0";
+                    e.currentTarget.style.borderColor = "#94A3B8";
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.background = "#F8FAFC";
+                    e.currentTarget.style.borderColor = "#CBD5E1";
+                  }}
+                >
+                  <Search size={16} />
+                  ቅሬታዎን እና ጥቆማዎን ይከታተሉ
                 </button>
               </div>
-            </form>
-
-            <div style={{ display: "flex", gap: 12, alignItems: "center", position: "relative", flexDirection: "row" }}>
-              <button
-                type="button"
-                onClick={() => setShowGuestOptions(true)}
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  width: "auto",
-                  height: isSmallMobile ? "auto" : 48,
-                  minHeight: 48,
-                  padding: isSmallMobile ? "8px 6px" : "0 12px",
-                  borderRadius: 8,
-                  border: "1px solid #C9D9EF",
-                  background: "#FFFFFF",
-                  color: "#0B3978",
-                  fontWeight: 600,
-                  fontSize: isSmallMobile ? 12 : 14,
-                  whiteSpace: "normal",
-                  overflowWrap: "break-word",
-                  textAlign: "center",
-                  lineHeight: 1.2,
-                  cursor: "pointer",
-                  transition: "all 0.2s",
-                  pointerEvents: "auto",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.background = "#F8FAFC";
-                  e.currentTarget.style.borderColor = "#1264D8";
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.background = "#FFFFFF";
-                  e.currentTarget.style.borderColor = "#C9D9EF";
-                }}
-              >
-                ቅሬታና ጥቆማዎን ያቅርቡ
-                <span
-                  style={{
-                    fontSize: 24,
-                    animation: "bounce 1s infinite",
-                    display: "inline-block",
-                  }}
-                >
-                  👈
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => router.push("/track-complaint")}
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  width: "auto",
-                  height: isSmallMobile ? "auto" : 48,
-                  minHeight: 48,
-                  padding: isSmallMobile ? "8px 6px" : "0 12px",
-                  borderRadius: 8,
-                  border: "1px solid #C9D9EF",
-                  background: "#FFFFFF",
-                  color: "#0B3978",
-                  fontWeight: 600,
-                  fontSize: isSmallMobile ? 12 : 14,
-                  whiteSpace: "normal",
-                  overflowWrap: "break-word",
-                  textAlign: "center",
-                  lineHeight: 1.2,
-                  cursor: "pointer",
-                  transition: "all 0.2s",
-                  pointerEvents: "auto",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.background = "#F8FAFC";
-                  e.currentTarget.style.borderColor = "#1264D8";
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.background = "#FFFFFF";
-                  e.currentTarget.style.borderColor = "#C9D9EF";
-                }}
-              >
-                ቅሬታዎን እና ጥቆማዎን ይከታተሉ
-                <span
-                  style={{
-                    fontSize: 24,
-                    animation: "bounce 1s infinite",
-                    display: "inline-block",
-                  }}
-                >
-                  🔍
-                </span>
-              </button>
             </div>
-
-            <style dangerouslySetInnerHTML={{
-              __html: `
-                @keyframes bounce {
-                  0%, 100% {
-                    transform: translateY(0);
-                  }
-                  50% {
-                    transform: translateY(-10px);
-                  }
-                }
-              `
-            }} />
 
             {showGuestOptions && (
               <div
                 style={{
                   position: "fixed",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  background: "rgba(0, 0, 0, 0.5)",
+                  inset: 0,
+                  background: "rgba(15, 23, 42, 0.55)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   zIndex: 1000,
-                  zoom: 0.6667,
+                  padding: 16,
                 }}
                 onClick={() => setShowGuestOptions(false)}
               >
                 <div
                   style={{
-                    background: "#F5F0E6",
-                    borderRadius: 0,
-                    padding: "clamp(20px, 6vw, 32px)",
-                    maxWidth: 500,
-                    width: "90%",
-                    boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
+                    background: "#FFFFFF",
+                    borderRadius: 16,
+                    padding: "28px 24px",
+                    maxWidth: 420,
+                    width: "100%",
+                    boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
                   }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <h2 style={{ fontSize: "clamp(20px, 6vw, 24px)", fontWeight: 700, color: "#0B3978", marginBottom: 8 }}>
+                  <h2 style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 6 }}>
                     Choose Submission Type
                   </h2>
-                  <p style={{ fontSize: 14, color: "#64748B", marginBottom: 24 }}>
+                  <p style={{ fontSize: 13, color: "#64748B", marginBottom: 20 }}>
                     Select the type of submission you want to make as a guest
                   </p>
 
-                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                     <button
                       type="button"
                       onClick={() => router.push("/guest-feedback")}
                       style={{
                         width: "100%",
-                        height: 56,
-                        borderRadius: 8,
-                        border: "2px solid #1264D8",
-                        background: "#FFFFFF",
-                        color: "#1264D8",
+                        height: 50,
+                        borderRadius: 10,
+                        border: "1px solid #0E3561",
+                        background: "#0E3561",
+                        color: "#FFFFFF",
                         fontWeight: 600,
-                        fontSize: 15,
+                        fontSize: 14,
                         cursor: "pointer",
                         transition: "all 0.2s",
                         display: "flex",
@@ -654,14 +570,13 @@ function LoginPageInner() {
                         gap: 8,
                       }}
                       onMouseOver={(e) => {
-                        e.currentTarget.style.background = "#1264D8";
-                        e.currentTarget.style.color = "#FFFFFF";
+                        e.currentTarget.style.background = "#1E4E8C";
                       }}
                       onMouseOut={(e) => {
-                        e.currentTarget.style.background = "#FFFFFF";
-                        e.currentTarget.style.color = "#1264D8";
+                        e.currentTarget.style.background = "#0E3561";
                       }}
                     >
+                      <Send size={16} />
                       <span>ቅሬታና ጥቆማዎን ያቅርቡ</span>
                     </button>
 
@@ -670,13 +585,13 @@ function LoginPageInner() {
                       onClick={() => router.push("/guest-anticorruption")}
                       style={{
                         width: "100%",
-                        height: 56,
-                        borderRadius: 8,
-                        border: "2px solid #DC2626",
+                        height: 50,
+                        borderRadius: 10,
+                        border: "1px solid #DC2626",
                         background: "#FFFFFF",
                         color: "#DC2626",
                         fontWeight: 600,
-                        fontSize: 15,
+                        fontSize: 14,
                         cursor: "pointer",
                         transition: "all 0.2s",
                         display: "flex",
@@ -693,6 +608,7 @@ function LoginPageInner() {
                         e.currentTarget.style.color = "#DC2626";
                       }}
                     >
+                      <Shield size={16} />
                       <span>Submit Ethics and Anti-Corruption as Guest</span>
                     </button>
 
@@ -700,8 +616,8 @@ function LoginPageInner() {
                       onClick={() => setShowGuestOptions(false)}
                       style={{
                         width: "100%",
-                        height: 48,
-                        borderRadius: 8,
+                        height: 44,
+                        borderRadius: 10,
                         border: "none",
                         background: "#F1F5F9",
                         color: "#64748B",
@@ -725,10 +641,24 @@ function LoginPageInner() {
             )}
 
             {msg && (
-              <p style={{ marginTop: 16, fontSize: 13, textAlign: "center", color: msg.includes("successful") ? "#16A34A" : "#DC2626" }}>
+              <div style={{
+                marginTop: 16,
+                padding: "10px 14px",
+                borderRadius: 8,
+                fontSize: 13,
+                textAlign: "center",
+                background: msg.includes("successful") ? "#ECFDF5" : "#FEF2F2",
+                color: msg.includes("successful") ? "#065F46" : "#B91C1C",
+                border: `1px solid ${msg.includes("successful") ? "#A7F3D0" : "#FECACA"}`,
+              }}>
                 {msg}
-              </p>
+              </div>
             )}
+          </div>
+
+          {/* Footer */}
+          <div style={{ marginTop: 24, fontSize: 12, color: "#94A3B8", textAlign: "center" }}>
+            Federal Civil Service Commission · Anti-Corruption &amp; Complaint Management System
           </div>
       </div>
 
