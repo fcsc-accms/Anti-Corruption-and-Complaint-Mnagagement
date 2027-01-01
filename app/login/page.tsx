@@ -609,7 +609,7 @@ function LoginPageInner() {
                       }}
                     >
                       <Shield size={16} />
-                      <span>Submit Ethics and Anti-Corruption as Guest</span>
+                      <span>ጥቆማዎን ይላኩ</span>
                     </button>
 
                     <button
