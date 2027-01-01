@@ -3575,15 +3575,6 @@ export default function InvestigationDetailPage() {
                   Close Case & Send Response
                 </Button>
               )}
-              {isEthicsDepartment() && investigation?.status === "Under Investigation" && (
-                <Button
-                  onClick={openInvestigationReportModal}
-                  className="gap-2"
-                >
-                  <FileText className="w-4 h-4" />
-                  Create Investigation Report
-                </Button>
-              )}
             </div>
           </div>
 
