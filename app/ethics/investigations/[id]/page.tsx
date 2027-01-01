@@ -3587,47 +3587,6 @@ export default function InvestigationDetailPage() {
             </div>
           </div>
 
-          {/* Manager Review: Comment, Approve & Reject */}
-          {isEthicsDepartment() && (investigation?.status === 'Report Submitted' || investigation?.status === 'Under Investigation') && (
-            <div className="border rounded-lg p-6 bg-white shadow-sm">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <CheckCircle className="w-5 h-5" />
-                Manager Review
-              </h2>
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Manager Comment
-                  </label>
-                  <textarea
-                    className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                    rows={3}
-                    value={managerReviewComment}
-                    onChange={(e) => setManagerReviewComment(e.target.value)}
-                    placeholder="Add your comment or decision remarks..."
-                  />
-                </div>
-                <div className="flex gap-2 justify-end">
-                  <Button
-                    variant="outline"
-                    className="text-red-600 border-red-300 hover:bg-red-50"
-                    onClick={() => handleManagerDecision('reject')}
-                    disabled={managerDecisionLoading}
-                  >
-                    {managerDecisionLoading ? 'Processing...' : 'Reject'}
-                  </Button>
-                  <Button
-                    className="bg-blue-600 hover:bg-blue-700"
-                    onClick={handleSendToOrgHead}
-                    disabled={managerDecisionLoading}
-                  >
-                    Send to OrgHead
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* All Sections in Single Scrollable Layout */}
           <div className="space-y-8">
             {/* Attachments */}
@@ -3982,47 +3941,6 @@ export default function InvestigationDetailPage() {
               </div>
             </div>
           )}
-
-          {/* የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template) Form */}
-            {isEthicsDepartment() && (investigation?.status === 'Report Submitted' || investigation?.status === 'Under Investigation') && (
-              <div className="border rounded-lg p-6 bg-white shadow-sm">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                  <FileText className="w-5 h-5" />
-                  የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
-                </h2>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">ማጠቃለያ (Conclusion)</h4>
-                    <textarea
-                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                      rows={6}
-                      value={templateConclusion}
-                      onChange={(e) => setTemplateConclusion(e.target.value)}
-                      placeholder="Final conclusion of the investigation..."
-                    />
-                  </div>
-                  <div>
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኇ ሀሳቦች</h4>
-                    <textarea
-                      className="w-full px-3 py-2 border rounded-lg leading-relaxed"
-                      rows={8}
-                      value={templateDecisionThoughts}
-                      onChange={(e) => setTemplateDecisionThoughts(e.target.value)}
-                      placeholder="Final decision thoughts and recommendations..."
-                    />
-                  </div>
-                  <div className="flex gap-2 justify-end">
-                    <Button
-                      variant="outline"
-                      onClick={handleSaveTemplateToMain}
-                      disabled={savingTemplate}
-                    >
-                      {savingTemplate ? 'Saving...' : 'Add to Main Investigation'}
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            )}
 
             {/* Dynamic Investigation Form - only for investigation and report roles */}
             {isInvestigator() && !showManagerReport && (
