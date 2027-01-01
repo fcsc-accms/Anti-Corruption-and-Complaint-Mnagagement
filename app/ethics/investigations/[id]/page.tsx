@@ -5812,15 +5812,46 @@ export default function InvestigationDetailPage() {
                       />
                     </div>
                   </div>
+
+                  {/* Manager Review Comment */}
+                  {isEthicsDepartment() && (
+                    <div className="border-b pb-4">
+                      <h4 className="text-md font-semibold text-gray-900 mb-3">Manager Review Comment</h4>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                        rows={3}
+                        value={managerReviewComment}
+                        onChange={(e) => setManagerReviewComment(e.target.value)}
+                        placeholder="Add your comment or decision remarks..."
+                      />
+                    </div>
+                  )}
                 </div>
                   <div className="flex gap-2 justify-end pt-4 border-t">
                     <Button variant="outline" onClick={() => setShowInvestigationReportModal(false)}>
                       {showManagerReport ? 'Close' : 'Cancel'}
                     </Button>
                     {isEthicsDepartment() ? (
-                      <Button variant="outline" onClick={handleAddToMainInvestigation}>
-                        Add to Main Investigation
-                      </Button>
+                      <>
+                        <Button variant="outline" onClick={handleAddToMainInvestigation}>
+                          Add to Main Investigation
+                        </Button>
+                        <Button
+                          variant="outline"
+                          className="text-red-600 border-red-300 hover:bg-red-50"
+                          onClick={() => handleManagerDecision('reject')}
+                          disabled={managerDecisionLoading}
+                        >
+                          {managerDecisionLoading ? 'Processing...' : 'Reject'}
+                        </Button>
+                        <Button
+                          className="bg-green-600 hover:bg-green-700"
+                          onClick={() => handleManagerDecision('approve')}
+                          disabled={managerDecisionLoading}
+                        >
+                          {managerDecisionLoading ? 'Processing...' : 'Approve'}
+                        </Button>
+                      </>
                     ) : !showManagerReport && (
                       <Button onClick={handleInvestigationReportSubmit}>
                         Submit Report
