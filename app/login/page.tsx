@@ -233,62 +233,6 @@ function LoginPageInner() {
         overflowX: "hidden",
       }}
     >
-      {/* Left branded panel - desktop only */}
-      {!isMobile && (
-        <div
-          style={{
-            width: "44%",
-            minHeight: "100vh",
-            position: "relative",
-            overflow: "hidden",
-            background: "linear-gradient(160deg, #0B2F65 0%, #0E3561 55%, #1E4E8C 100%)",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "56px",
-          }}
-        >
-          {/* Decorative circles */}
-          <div style={{ position: "absolute", top: -120, right: -120, width: 320, height: 320, borderRadius: "50%", background: "rgba(255,255,255,0.06)" }} />
-          <div style={{ position: "absolute", bottom: -160, left: -80, width: 380, height: 380, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} />
-          <div style={{ position: "absolute", top: "30%", right: "15%", width: 140, height: 140, borderRadius: "50%", background: "rgba(255,255,255,0.04)" }} />
-
-          {/* Logo */}
-          <img
-            src="/gallery/cc.png"
-            alt="FCSC"
-            style={{ width: 72, height: 72, objectFit: "contain", marginBottom: 32, background: "#fff", borderRadius: 16, padding: 8 }}
-          />
-
-          <div style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 12 }}>
-            Federal Civil Service Commission
-          </div>
-          <div style={{ fontSize: 30, fontWeight: 800, color: "#FFFFFF", lineHeight: 1.3, marginBottom: 16 }}>
-            Anti-Corruption &amp;<br />Complaint Management System
-          </div>
-          <div style={{ fontSize: 15, color: "rgba(255,255,255,0.85)", lineHeight: 1.7, marginBottom: 28, maxWidth: 420 }}>
-            A secure platform to submit complaints, reports, and feedback — anonymously or as a registered user.
-          </div>
-
-          <div style={{ fontSize: 17, fontWeight: 600, color: "#FFFFFF", marginBottom: 8 }}>
-            እንሰማለን። ምላሽ እንሰጣለን። እንፈታለን። እናሻሽላለን።
-          </div>
-          <div style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>
-            We listen. We respond. We resolve. We improve.
-          </div>
-
-          {/* Feature bullets */}
-          <div style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 12 }}>
-            {["Secure & confidential reporting", "Real-time complaint tracking", "Anonymous submissions supported"].map((f) => (
-              <div key={f} style={{ display: "flex", alignItems: "center", gap: 10, color: "rgba(255,255,255,0.9)", fontSize: 14 }}>
-                <span style={{ width: 20, height: 20, borderRadius: "50%", background: "rgba(255,255,255,0.15)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, flexShrink: 0 }}>✓</span>
-                {f}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* Right panel - Login */}
       <div
         style={{
