@@ -22,6 +22,7 @@ function TrackComplaintContent() {
   const [sendingMessage, setSendingMessage] = useState(false);
   const [showDecisionModal, setShowDecisionModal] = useState(false);
   const [orgheadDecisionData, setOrgHeadDecisionData] = useState<any>(null);
+  const [showReportModal, setShowReportModal] = useState(false);
 
   // Check for pre-filled tracking info from URL or sessionStorage
   useEffect(() => {
@@ -586,6 +587,46 @@ function TrackComplaintContent() {
                   </div>
                 </div>
 
+                {/* Investigation Report - Approved/Closed */}
+                {complaint.investigation && (complaint.investigation.status === "Approved" || complaint.investigation.status === "Closed") && (
+                  <div
+                    style={{
+                      padding: 20,
+                      borderRadius: 12,
+                      background: "#f0fdf4",
+                      border: "2px solid #22c55e",
+                    }}
+                  >
+                    <div style={{ fontSize: 12, color: "#15803d", marginBottom: 12, fontWeight: 600 }}>
+                      INVESTIGATION REPORT - FINAL DECISION
+                    </div>
+                    <div style={{ fontSize: 14, color: "#475569", marginBottom: 12 }}>
+                      <strong>Outcome:</strong> {complaint.investigation.outcome || "N/A"}
+                      {complaint.investigation.decisionDate && (
+                        <span style={{ marginLeft: 16 }}>
+                          <strong>Date:</strong> {new Date(complaint.investigation.decisionDate).toLocaleDateString()}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => setShowReportModal(true)}
+                      style={{
+                        width: "100%",
+                        padding: "12px 20px",
+                        background: "linear-gradient(135deg, #0E3561 0%, #1E4E8C 100%)",
+                        color: "#fff",
+                        border: "none",
+                        borderRadius: 8,
+                        fontSize: 15,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      View Approved Report
+                    </button>
+                  </div>
+                )}
+
                 {/* Petition - Final Decision Section */}
                 {complaint.petitionId && (
                   <div
@@ -1126,6 +1167,114 @@ function TrackComplaintContent() {
                   )}
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Investigation Report Modal */}
+        {showReportModal && complaint?.investigation && (
+          <div
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: "rgba(0,0,0,0.5)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              zIndex: 1000,
+              padding: 16,
+            }}
+            onClick={() => setShowReportModal(false)}
+          >
+            <div
+              style={{
+                background: "#fff",
+                borderRadius: 16,
+                padding: 24,
+                maxWidth: 700,
+                width: "100%",
+                maxHeight: "90vh",
+                overflowY: "auto",
+                boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 800, color: "#0f172a", margin: 0 }}>
+                  Investigation Report - Final Decision
+                </h2>
+                <button
+                  onClick={() => setShowReportModal(false)}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    fontSize: 24,
+                    cursor: "pointer",
+                    color: "#64748b",
+                    lineHeight: 1,
+                  }}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div style={{ fontSize: 14, color: "#1e40af", marginBottom: 16, fontWeight: 700 }}>
+                CASE {complaint.referenceNumber}
+              </div>
+
+              <div style={{ marginBottom: 16 }}>
+                <div style={{ fontSize: 13, color: "#64748b", fontWeight: 600, marginBottom: 4 }}>OUTCOME</div>
+                <div style={{ fontSize: 15, color: "#0f172a", fontWeight: 700 }}>{complaint.investigation.outcome || "N/A"}</div>
+              </div>
+
+              {complaint.investigation.findings && (
+                <div style={{ marginBottom: 16 }}>
+                  <div style={{ fontSize: 13, color: "#64748b", fontWeight: 600, marginBottom: 4 }}>FINDINGS</div>
+                  <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.6, whiteSpace: "pre-wrap" }}>{complaint.investigation.findings}</div>
+                </div>
+              )}
+
+              {complaint.investigation.recommendation && (
+                <div style={{ marginBottom: 16 }}>
+                  <div style={{ fontSize: 13, color: "#64748b", fontWeight: 600, marginBottom: 4 }}>RECOMMENDATION</div>
+                  <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.6, whiteSpace: "pre-wrap" }}>{complaint.investigation.recommendation}</div>
+                </div>
+              )}
+
+              {complaint.investigation.decision && (
+                <div style={{ marginBottom: 16 }}>
+                  <div style={{ fontSize: 13, color: "#64748b", fontWeight: 600, marginBottom: 4 }}>FINAL DECISION</div>
+                  <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.6, whiteSpace: "pre-wrap" }}>{complaint.investigation.decision}</div>
+                </div>
+              )}
+
+              {complaint.investigation.decisionDate && (
+                <div style={{ marginBottom: 8 }}>
+                  <div style={{ fontSize: 13, color: "#64748b", fontWeight: 600, marginBottom: 4 }}>DECISION DATE</div>
+                  <div style={{ fontSize: 14, color: "#334155" }}>{new Date(complaint.investigation.decisionDate).toLocaleDateString()}</div>
+                </div>
+              )}
+
+              <button
+                onClick={() => setShowReportModal(false)}
+                style={{
+                  width: "100%",
+                  marginTop: 20,
+                  padding: "12px 20px",
+                  background: "#0E3561",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: 8,
+                  fontSize: 15,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                Close
+              </button>
             </div>
           </div>
         )}

@@ -157,6 +157,17 @@ export class EthicsService {
         complainantName: true,
         complainantEmail: true,
         complainantPhone: true,
+        investigation: {
+          select: {
+            status: true,
+            outcome: true,
+            findings: true,
+            recommendation: true,
+            decision: true,
+            decisionDate: true,
+            reviewedAt: true,
+          },
+        },
       },
     });
 
@@ -1357,7 +1368,35 @@ export class EthicsService {
       await this.notifyInvestigationReportSubmitted(id, userId);
     }
 
+    if ((updateData.status === 'Approved' || updateData.status === 'Closed') && investigation.status !== updateData.status) {
+      await this.notifyComplainantReportReady(investigation.reportId, updateData.status, userId);
+    }
+
     return updatedInvestigation;
+  }
+
+  // Notify the complainant that the approved report is ready to view
+  private async notifyComplainantReportReady(reportId: string, status: string, actorId?: string) {
+    try {
+      await this.prisma.antiCorruptionMessage.create({
+        data: {
+          reportId,
+          senderId: actorId || 'system',
+          senderType: 'DEPARTMENT',
+          senderRole: 'Ethics_Anti_Corruption',
+          message: status === 'Approved'
+            ? 'Your anti-corruption report has been approved. You can now view the final report details from the tracking page.'
+            : 'Your anti-corruption report case has been closed. You can now view the final report details from the tracking page.',
+          messageType: 'STATUS_UPDATE',
+          visibility: 'COMPLAINANT_VISIBLE',
+          isSystemMessage: true,
+          deliveryStatus: 'SENT',
+        },
+      });
+      console.log(`Created complainant notification for report ${reportId} (status: ${status})`);
+    } catch (error) {
+      console.error('Failed to notify complainant about report:', error);
+    }
   }
 
   async reviewInvestigation(id: string, reviewData: {
