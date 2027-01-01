@@ -3575,6 +3575,15 @@ export default function InvestigationDetailPage() {
                   Close Case & Send Response
                 </Button>
               )}
+              {isEthicsDepartment() && investigation?.status === "Approved" && (
+                <Button
+                  onClick={handleSendToOrgHead}
+                  className="gap-2 bg-purple-600 hover:bg-purple-700"
+                >
+                  <CheckCircle className="w-4 h-4" />
+                  Send to OrgHead
+                </Button>
+              )}
             </div>
           </div>
 
